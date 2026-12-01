@@ -26,7 +26,8 @@ const errorResponse = (error: unknown): Response => {
   if (error instanceof RateLimited) {
     return json(429, { error: error.message }, { "Retry-After": String(error.retryAfterSeconds) });
   }
-  throw error;
+  console.error(error);
+  return json(500, { error: "Internal server error" });
 };
 
 export const handle = async (run: () => Promise<Response>): Promise<Response> => {

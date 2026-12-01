@@ -89,7 +89,7 @@ Every game response carries `snapshot`: the state signed by the server (see the 
 
 ## Deployment (Vercel + Neon, both free tiers)
 
-1. **Database:** create a Neon project in an EU region (Frankfurt). Put its _pooled_ connection string into Vercel as `DATABASE_URL`, then run `npm run db:migrate --workspace @grunberg/game-server` with that `DATABASE_URL`.
+1. **Database:** create a Neon project directly on neon.com (Free plan, no payment method, so it can never be billed) in Frankfurt (`aws-eu-central-1`). Put its _pooled_ connection string into Vercel Production as `DATABASE_URL`. The deploy job applies migrations before every deploy; for the first setup run `npm run db:migrate --workspace @grunberg/game-server` with that `DATABASE_URL`.
 2. **Cron secret:** add `CRON_SECRET` in Vercel (`openssl rand -hex 32`). Vercel Cron sends it to `/api/cron/cleanup` once a day (`apps/web/vercel.json`).
 3. **Snapshot secret:** add `SNAPSHOT_SECRET` in Vercel (`openssl rand -hex 32`, at least 32 characters). Changing it invalidates every save players hold.
 4. **Firewall:** in Vercel → Firewall, add one rate-limit rule: path starts with `/api/`, 60 requests per 60 s per IP, action _Deny (429)_.

@@ -99,6 +99,13 @@ jobs:
       - name: Pull Vercel Environment Information
         run: npx --yes vercel@65.15.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
 
+      - name: Run database migrations
+        run: |
+          DATABASE_URL="$(grep '^DATABASE_URL=' .vercel/.env.production.local | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//')"
+          test -n "$DATABASE_URL" || { echo "DATABASE_URL is missing in the Vercel production environment"; exit 1; }
+          echo "::add-mask::$DATABASE_URL"
+          DATABASE_URL="$DATABASE_URL" npm run db:migrate --workspace @grunberg/game-server
+
       - name: Build Project Artifacts
         run: npx --yes vercel@65.15.0 build --prod --token="$VERCEL_TOKEN"
 

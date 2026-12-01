@@ -30,7 +30,7 @@ flowchart LR
 2. `readJson` (`apps/web/src/server/request.ts`) checks the origin, the content type (`application/json`) and the body size (16 KB), parses the JSON and validates it with the Zod schema. The global rate limit counts every intent.
 3. `performIntents` loads the game and rejects a stale `expectedVersion` (`409` with the current game). The engine's `applyIntents` (`packages/engine/src/intents.ts`) turns each intent into an engine action and applies them in order, stopping at the first one the rules refuse. If that is the first intent, the request fails with `422` and a reason code (`blocked`, `no_effect`…). Otherwise the accepted ones are saved and `rejected: { index, reason }` reports the rest.
 4. The repository saves the new state and events in one transaction, guarded by `WHERE version = expectedVersion`. One request is one new version.
-5. `handle` (`apps/web/src/server/http.ts`) maps domain errors to HTTP status codes in one place. Anything unexpected surfaces as a logged `500`. Every game in a response gets its signed `snapshot` (`withSnapshot`, `apps/web/src/server/snapshots.ts`).
+5. `handle` (`apps/web/src/server/http.ts`) maps domain errors to HTTP status codes in one place. Anything unexpected is logged and answered with a `500` and a generic `{ error: "Internal server error" }`, so internals never reach the client. Every game in a response gets its signed `snapshot` (`withSnapshot`, `apps/web/src/server/snapshots.ts`).
 
 Security details (origin and size checks, rate limits, headers, retention) are described once, in the README section "Security model".
 
