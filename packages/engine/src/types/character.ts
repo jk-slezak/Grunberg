@@ -26,8 +26,8 @@ export const RACE_BASE_STATS: Record<Race, CharacterStats> = {
   },
   Elf: {
     strength: 3,
-    agility: 7,
-    intelligence: 7,
+    agility: 6,
+    intelligence: 6,
   },
   Dwarf: {
     strength: 8,

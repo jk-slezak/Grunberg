@@ -27,9 +27,22 @@ describe("useCharacterForm", () => {
   it("resets stats to the race's base when the race changes", () => {
     const { result } = setup();
     act(() => result.current.selectRace("Elf"));
-    expect(result.current.stats).toEqual({ strength: 3, agility: 7, intelligence: 7 });
-    expect(result.current.remainingPoints).toBe(-2);
+    expect(result.current.stats).toEqual({ strength: 3, agility: 6, intelligence: 6 });
+    expect(result.current.remainingPoints).toBe(0);
   });
+
+  it.each(["Human", "Elf", "Dwarf"] as const)(
+    "lets a %s be created with the race's starting stats",
+    (race) => {
+      const { result } = setup();
+      act(() => {
+        result.current.setName("Aria");
+        result.current.selectRace(race);
+      });
+      expect(result.current.isValid).toBe(true);
+      expect(result.current.toCharacter()).toMatchObject({ race });
+    },
+  );
 
   it("keeps stats within the budget and the min/max values", () => {
     const { result } = setup();

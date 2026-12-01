@@ -18,7 +18,7 @@ const hero: Character = {
   race: "Elf",
   gender: false,
   class: "Mage",
-  stats: { strength: 3, agility: 7, intelligence: 7 },
+  stats: { strength: 3, agility: 6, intelligence: 6 },
 };
 
 const potion: Item = {
